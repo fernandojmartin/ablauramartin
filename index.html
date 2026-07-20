@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-width=1.0">
+    <title>Estudio Jurídico | Abogada Laura Martín</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Paleta de colores */
+        :root {
+            --color-fondo: #121820;
+            --color-fondo-secundario: #1a232c;
+            --color-dorado: #C5A059;
+            --color-dorado-claro: #e0be7a;
+            --color-texto: #f4f4f5;
+            --color-texto-muted: #a1a1aa;
+        }
+
+        /* Desplazamiento suave */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        /* Margen para que el menú no tape los títulos */
+        section {
+            scroll-margin-top: 100px; 
+        }
+
+        /* Navegación */
+        header {
+            background-color: var(--color-fondo);
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo img {
+            height: 60px; 
+            width: 60px;  
+            object-fit: cover;
+            /* El truco mágico: recorta la imagen en un círculo ignorando los bordes */
+            clip-path: circle(37% at 50% 50%); 
+        }
+
+        .logo-text {
+            color: var(--color-dorado);
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .nav-links a {
+            color: var(--color-texto);
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-dorado);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 100px 5% 80px;
+            background: linear-gradient(to bottom, var(--color-fondo), var(--color-fondo-secundario));
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: var(--color-dorado);
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            color: var(--color-texto-muted);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--color-dorado);
+            color: var(--color-fondo);
+            padding: 15px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .btn:hover {
+            background-color: var(--color-dorado-claro);
+        }
+
+        /* Sección Sobre Mí */
+        .about {
+            padding: 80px 5%;
+            background-color: var(--color-fondo);
+            display: flex;
+            flex-wrap: wrap; 
+            align-items: center;
+            justify-content: center;
+            gap: 50px; 
+        }
+
+        .about-image img {
+            width: 100%;
+            max-width: 280px; 
+            border-radius: 12px; 
+            border: 2px solid rgba(197, 160, 89, 0.4); 
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); 
+            object-fit: cover;
+        }
+
+        .about-text {
+            max-width: 600px;
+            text-align: left; 
+        }
+
+        .about h2 {
+            color: var(--color-dorado);
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .about p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        /* Áreas de Práctica */
+        .services {
+            padding: 80px 5%;
+            background-color: var(--color-fondo-secundario);
+            text-align: center;
+        }
+
+        .services h2 {
+            color: var(--color-dorado);
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background-color: var(--color-fondo);
+            padding: 30px;
+            border: 1px solid rgba(197, 160, 89, 0.2);
+            border-radius: 8px;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--color-dorado);
+        }
+
+        .card h3 {
+            color: var(--color-dorado);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        /* --- Sección de Contacto (Formulario) --- */
+        .contact-section {
+            padding: 80px 5%;
+            background-color: var(--color-fondo);
+        }
+
+        .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 50px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .contact-form-wrapper {
+            flex: 1;
+            min-width: 300px;
+            background-color: var(--color-fondo-secundario);
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid rgba(197, 160, 89, 0.2);
+        }
+
+        .contact-form-wrapper h3 {
+            color: var(--color-dorado);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-form input, 
+        .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--color-fondo);
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            color: var(--color-texto);
+            border-radius: 4px;
+            font-family: 'Lato', sans-serif;
+            font-size: 1rem;
+        }
+
+        .contact-form input:focus, 
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--color-dorado);
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .contact-form button {
+            background-color: var(--color-dorado);
+            color: var(--color-fondo);
+            border: none;
+            padding: 15px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+            font-size: 1rem;
+        }
+
+        .contact-form button:hover {
+            background-color: var(--color-dorado-claro);
+        }
+
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .contact-info h2 {
+            color: var(--color-dorado);
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .contact-info p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            color: var(--color-texto-muted);
+        }
+
+        .contact-info strong {
+            color: var(--color-texto);
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .contact-info a {
+            color: var(--color-dorado-claro);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-info a:hover {
+            color: var(--color-dorado);
+            text-decoration: underline;
+        }
+
+        /* Botón de Instagram destacado */
+        .btn-instagram {
+            display: inline-block;
+            border: 2px solid var(--color-dorado);
+            color: var(--color-dorado) !important;
+            padding: 10px 20px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            margin-top: 15px;
+        }
+
+        .btn-instagram:hover {
+            background-color: var(--color-dorado);
+            color: var(--color-fondo) !important;
+            text-decoration: none !important;
+        }
+
+        /* Footer final limpio */
+        footer {
+            background-color: #0a0e13;
+            height: 30px; /* Solo una barra decorativa */
+            border-top: 1px solid rgba(197, 160, 89, 0.2);
+        }
+
+        /* Responsive simple */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .nav-links { display: none; }
+            .logo-text { font-size: 1rem; }
+            .about-text { text-align: center; } 
+            .contact-info { order: -1; } /* Hace que en celulares la info aparezca arriba del formulario */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="logo.jpeg" alt="Logo Estudio Jurídico LM"> 
+            <div class="logo-text">Estudio Jurídico LM</div>
+        </div>
+        <nav class="nav-links">
+            <a href="#inicio">Inicio</a>
+            <a href="#sobre-mi">Perfil Profesional</a>
+            <a href="#areas">Áreas de Práctica</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <section id="inicio" class="hero">
+        <h1>Soluciones Legales Integrales</h1>
+        <p>Asesoramiento legal y representación jurídica comprometida.</p>
+        <a href="https://wa.me/5493512175723?text=Hola,%20quisiera%20hacer%20una%20consulta%20legal." target="_blank" class="btn">Consultar por WhatsApp</a>
+    </section>
+
+    <section id="sobre-mi" class="about">
+        <div class="about-image">
+            <img src="Laura.jpeg" alt="Abogada Laura Martín">
+        </div>
+        <div class="about-text">
+            <h2>Abogada Laura Martín</h2>
+            <p>Egresada de la <strong>Universidad Nacional de Córdoba</strong> y Diplomada en Derecho de Daños, con una amplia y sólida experiencia en el ejercicio de la profesión.</p>
+            <p>Brindo un trato personalizado, ético y transparente con la finalidad de otorgar la mejor solución integral a cada cliente.</p>
+        </div>
+    </section>
+
+    <section id="areas" class="services">
+        <h2>Áreas de Práctica</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Accidentes Laborales (ART)</h3>
+                <p>Defensa de los derechos del trabajador ante infortunios o enfermedades laborales.</p>
+            </div>
+            
+            <div class="card">
+                <h3>Accidentes de Tránsito</h3>
+                <p>Gestión integral de reclamos ante todas las aseguradoras por vía extrajudicial y/o judicial.</p>
+            </div>
+
+            <div class="card">
+                <h3>Derecho Sucesorio</h3>
+                <p>Tramitación de declaratorias de herederos, sucesiones y particiones de herencia.</p>
+            </div>
+            <div class="card">
+                <h3>Derecho Societario</h3>
+                <p>Constitución de sociedades, asesoramiento empresarial y resolución de conflictos.</p>
+            </div>
+            <div class="card">
+                <h3>Derecho Previsional</h3>
+                <p>Gestión de jubilaciones, pensiones, asignaciones sociales y Retiro por Invalidez.</p>
+            </div>
+            <div class="card">
+                <h3>Informativas Sumarias</h3>
+                <p>Trámites judiciales rápidos para acreditación de extremos legales.</p>
+            </div>
+
+            <div class="card">
+                <h3>Divorcios</h3>
+                <p>Asesoramiento y representación en procesos de divorcio y acuerdos familiares.</p>
+            </div>
+
+            <div class="card">
+                <h3>Visas a Estados Unidos</h3>
+                <p>Tramitación y obtención de VISA para el ingreso a Estados Unidos.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="contact-section">
+        <div class="contact-container">
+            
+            <div class="contact-form-wrapper">
+                <h3>Formulario de Contacto</h3>
+                <form action="https://formspree.io/f/mreybvzp" method="POST" class="contact-form">
+                    <input type="text" name="nombre" placeholder="Nombre y Apellido" required>
+                    <input type="tel" name="telefono" placeholder="Teléfono" required>
+                    <input type="email" name="email" placeholder="Email" required>
+                    <textarea name="consulta" placeholder="Consulta" required></textarea>
+                    <button type="submit">Enviar Consulta &rarr;</button>
+                </form>
+            </div>
+
+            <div class="contact-info">
+                <h2>¿Cómo podemos ayudarte?</h2>
+                <p>Comunicate directamente o dejanos tu consulta a través del formulario y te responderemos a la brevedad.</p>
+                
+                <p>
+                    <strong>WhatsApp / Teléfono</strong>
+                    <a href="https://wa.me/5493512175723?text=Hola,%20quisiera%20hacer%20una%20consulta%20legal." target="_blank">+54 (351) 217-5723</a>
+                </p>
+                
+                <p>
+                    <strong>Email</strong>
+                    <a href="mailto:ab.martinlaura@gmail.com">ab.martinlaura@gmail.com</a>
+                </p>
+
+                <p>
+                    <strong>Ubicación</strong>
+                    Ciudad de Córdoba, Argentina
+                </p>
+
+                <div>
+                    <a href="https://instagram.com/abogadalauramartin" target="_blank" class="btn-instagram">Seguinos en Instagram</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer></footer>
+
+</body>
+</html>
